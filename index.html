@@ -1,104 +1,374 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cake Aura | Beautiful Cakes</title>
-  <meta name="description" content="Beautiful handmade cakes by Cake Aura.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Aura | Cakes Made With Love</title>
+<meta name="description" content="Beautiful handmade cakes for birthdays, weddings and special moments. Order from Cake Aura.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f6dce5;
+  --pink-dark: #d88da9;
+  --cream: #fffaf5;
+  --lavender: #eee8f7;
+  --brown: #5d4850;
+  --text: #68545c;
+  --white: #fff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--cream);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+h1,h2,h3 { font-family:'Playfair Display',serif; }
+a { text-decoration:none; color:inherit; }
+header {
+  background:#fffaf5ed;
+  backdrop-filter:blur(12px);
+  position:sticky; top:0; z-index:10;
+  padding:17px 7%;
+  display:flex; justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 15px #74515a0b;
+}
+.logo { font:700 27px 'Playfair Display'; color:#bd7895; }
+nav { display:flex; gap:24px; align-items:center; }
+nav a { font-size:13px; font-weight:600; }
+nav a:hover { color:var(--pink-dark); }
+.menu-btn {
+  display:none; border:0; background:none;
+  font-size:25px; cursor:pointer;
+}
+.btn {
+  display:inline-block; padding:13px 25px;
+  border-radius:30px; background:var(--pink-dark);
+  color:white; font-weight:700; font-size:14px;
+  border:0; cursor:pointer; transition:.2s;
+}
+.btn:hover { background:#bd7895; transform:translateY(-2px); }
+.hero {
+  min-height:590px; padding:70px 8%;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:35px;
+  background:linear-gradient(120deg,#fff2f5,#f2eafa,#fffaf5);
+}
+.hero small { color:#bd7895; letter-spacing:3px; font-weight:700; }
+.hero h1 {
+  font-size:clamp(45px,6vw,76px);
+  line-height:1.13; color:#795565;
+  margin:20px 0;
+}
+.hero h1 span { color:#d88da9; }
+.hero p { line-height:1.9; max-width:450px; margin-bottom:25px; }
+.hero img {
+  width:100%; height:440px; object-fit:cover;
+  border-radius:48% 48% 20px 20px;
+  box-shadow:15px 15px 0 #f6dce5;
+}
+section { padding:85px 8%; }
+.section-heading { text-align:center; margin-bottom:45px; }
+.section-heading small { color:#bd7895; letter-spacing:3px; font-weight:700; }
+.section-heading h2 { font-size:40px; margin:12px 0; color:#795565; }
+.section-heading p { line-height:1.7; }
+.about {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:50px; align-items:center;
+  background:white;
+}
+.about img { width:100%; height:380px; object-fit:cover; border-radius:20px; }
+.about h2 { font-size:42px; color:#795565; margin:15px 0; }
+.about p { line-height:1.9; margin-bottom:15px; }
+.products {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:25px;
+}
+.product {
+  background:white; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 30px #805c6510;
+  transition:.25s;
+}
+.product:hover { transform:translateY(-6px); }
+.product img { width:100%; height:240px; object-fit:cover; }
+.product-info { padding:20px; }
+.product-info h3 { font-size:22px; color:#795565; margin-bottom:8px; }
+.product-info p { font-size:13px; line-height:1.6; min-height:42px; }
+.price { color:#bd7895; font-weight:700; margin:14px 0; }
+.product-info .btn { padding:10px 18px; }
+.gallery {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.gallery img {
+  width:100%; height:260px; object-fit:cover;
+  border-radius:16px; transition:.3s;
+}
+.gallery img:hover { transform:scale(1.025); }
+.reviews { background:#f3edf8; }
+.review-note {
+  background:white; max-width:650px;
+  margin:auto; text-align:center; padding:35px;
+  border-radius:20px; line-height:1.8;
+}
+.order { background:linear-gradient(130deg,#fff3f6,#f0eafa); }
+.order-form {
+  max-width:650px; margin:auto; padding:35px;
+  background:white; border-radius:22px;
+  box-shadow:0 10px 35px #79556512;
+}
+.order-form label { display:block; margin:14px 0 7px; font-size:13px; font-weight:700; }
+.order-form input,.order-form select,.order-form textarea {
+  width:100%; padding:13px; border:1px solid #eadce3;
+  border-radius:10px; font:14px 'DM Sans';
+  background:#fffafd; color:var(--text);
+}
+.order-form textarea { min-height:100px; resize:vertical; }
+.order-form .btn { width:100%; margin-top:20px; }
+.contact { text-align:center; background:white; }
+.contact h2 { font-size:40px; color:#795565; margin-bottom:15px; }
+.contact p { line-height:2; }
+footer {
+  background:#795565; color:white;
+  text-align:center; padding:28px 15px;
+  font-size:13px; line-height:2;
+}
+.whatsapp {
+  position:fixed; bottom:22px; right:22px;
+  width:58px; height:58px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#25d366; color:white;
+  font-size:27px; z-index:20;
+  box-shadow:0 4px 15px #0002;
+}
+@media(max-width:750px) {
+  nav {
+    display:none; position:absolute; top:65px; left:0;
+    width:100%; background:white; padding:25px;
+    flex-direction:column;
+  }
+  nav.show { display:flex; }
+  .menu-btn { display:block; }
+  .hero { grid-template-columns:1fr; padding:55px 7%; }
+  .hero img { height:330px; }
+  section { padding:65px 6%; }
+  .about { grid-template-columns:1fr; gap:25px; }
+  .products { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .gallery img { height:180px; }
+  .section-heading h2 { font-size:33px; }
+  .order-form { padding:22px; }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <a href="#home" class="logo">♡ Cake Aura</a>
+<header>
+  <a class="logo" href="#home">♡ Cake Aura</a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  <nav id="nav">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#menu" onclick="toggleMenu()">Our Cakes</a>
+    <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+    <a href="#order" class="btn" onclick="toggleMenu()">Order Now</a>
+  </nav>
+</header>
 
-    <nav id="nav">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#menu">Our Cakes</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#order">Order Now</a>
-    </nav>
+<main>
+<section class="hero" id="home">
+  <div>
+    <small>BAKED WITH LOVE ♡</small>
+    <h1>Sweet Moments,<br><span>Beautiful Cakes.</span></h1>
+    <p>Making your special moments even sweeter with beautiful, delicious and handmade cakes. Every celebration deserves a little magic!</p>
+    <a href="#menu" class="btn">Explore Our Cakes</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900" alt="Beautiful celebration cake">
+</section>
 
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  </header>
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=900" alt="Freshly baked cake">
+  <div>
+    <small>OUR LITTLE STORY</small>
+    <h2>Welcome to Cake Aura ♡</h2>
+    <p>At Cake Aura, we believe every cake is more than a dessert. It's a sweet memory made for life's most beautiful moments.</p>
+    <p>From birthdays to weddings, we create cakes with love, care and creativity.</p>
+    <a href="#order" class="btn">Make Your Order</a>
+  </div>
+</section>
 
-  <main>
-    <section id="home" class="hero">
-      <div>
-        <p>BAKED WITH LOVE ♡</p>
-        <h1>Sweet Moments,<br>Beautiful Cakes.</h1>
-        <p>Making your special moments sweeter with Cake Aura.</p>
-        <a href="#menu" class="btn">Explore Cakes</a>
+<section id="menu">
+  <div class="section-heading">
+    <small>MADE WITH LOVE</small>
+    <h2>Our Sweet Collection</h2>
+    <p>Find the perfect cake for your special celebration.</p>
+  </div>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+      <div class="product-info">
+        <h3>Chocolate Cake</h3>
+        <p>Rich chocolate flavour for every chocolate lover.</p>
+        <div class="price">From LKR 3,500</div>
+        <a href="#order" class="btn">Order Now</a>
       </div>
-      <img src="assets/images/cake-1.jpg" alt="Cake Aura cake">
-    </section>
-
-    <section id="about">
-      <h2>Welcome to Cake Aura</h2>
-      <p>Every cake is made with love and care.</p>
-    </section>
-
-    <section id="menu">
-      <h2>Our Sweet Collection</h2>
-      <div class="products" id="products"></div>
-    </section>
-
-    <section id="gallery">
-      <h2>Our Gallery</h2>
-      <div class="gallery">
-        <img src="assets/images/cake-1.jpg" alt="Cake 1">
-        <img src="assets/images/cake-2.jpg" alt="Cake 2">
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700" alt="Strawberry cake">
+      <div class="product-info">
+        <h3>Strawberry Cake</h3>
+        <p>A delightful fruity treat with a lovely finish.</p>
+        <div class="price">From LKR 4,000</div>
+        <a href="#order" class="btn">Order Now</a>
       </div>
-    </section>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700" alt="Birthday cake">
+      <div class="product-info">
+        <h3>Birthday Cake</h3>
+        <p>Make your birthday celebration unforgettable.</p>
+        <div class="price">From LKR 4,500</div>
+        <a href="#order" class="btn">Order Now</a>
+      </div>
+    </article>
+  </div>
+  <p style="text-align:center;margin-top:25px;font-size:12px;">Prices are starting estimates. Final price depends on size and design.</p>
+</section>
 
-    <section id="reviews">
-      <h2>Customer Reviews</h2>
-      <p>We would love to hear your feedback!</p>
-    </section>
+<section id="gallery" style="background:#fff;">
+  <div class="section-heading">
+    <small>A LITTLE INSPIRATION</small>
+    <h2>Our Cake Gallery</h2>
+    <p>A collection of sweet inspiration.</p>
+  </div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Cake inspiration 1">
+    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="Cake inspiration 2">
+    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600" alt="Cake inspiration 3">
+    <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600" alt="Cake inspiration 4">
+    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Cake inspiration 5">
+    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600" alt="Cake inspiration 6">
+  </div>
+</section>
 
-    <section id="order">
-      <h2>Order Your Dream Cake</h2>
+<section class="reviews" id="reviews">
+  <div class="section-heading">
+    <small>LOVE FROM OUR CUSTOMERS</small>
+    <h2>Customer Reviews</h2>
+  </div>
+  <div class="review-note">
+    <h3>We'd Love to Hear From You ♡</h3>
+    <p>Your feedback makes Cake Aura sweeter! Once you receive your order, share your experience with us.</p>
+    <a class="btn" href="https://wa.me/94765582763?text=Hi%20Cake%20Aura!%20I%20would%20like%20to%20share%20my%20feedback." style="margin-top:18px;">Share Your Feedback</a>
+  </div>
+</section>
 
-      <form id="orderForm">
-        <input id="customer" placeholder="Your Name" required>
-        <input id="phone" type="tel" placeholder="Phone Number" required>
+<section class="order" id="order">
+  <div class="section-heading">
+    <small>LET'S MAKE IT SWEET</small>
+    <h2>Order Your Dream Cake</h2>
+    <p>Fill in the details below and send your order through WhatsApp.</p>
+  </div>
+  <form class="order-form" id="orderForm">
+    <label for="customer">Your Name</label>
+    <input id="customer" required placeholder="Enter your name">
 
-        <select id="cake" required>
-          <option value="">Choose a Cake</option>
-          <option>Chocolate Cake</option>
-          <option>Strawberry Cake</option>
-          <option>Birthday Cake</option>
-          <option>Wedding Cake</option>
-          <option>Custom Cake</option>
-        </select>
+    <label for="phone">Your Phone Number</label>
+    <input id="phone" type="tel" required placeholder="Your contact number">
 
-        <select id="size" required>
-          <option value="">Choose Size</option>
-          <option>1 kg</option>
-          <option>2 kg</option>
-          <option>3 kg</option>
-        </select>
+    <label for="cake">Choose Your Cake</label>
+    <select id="cake" required>
+      <option value="">Select a cake</option>
+      <option>Chocolate Cake</option>
+      <option>Strawberry Cake</option>
+      <option>Birthday Cake</option>
+      <option>Wedding Cake</option>
+      <option>Custom Cake</option>
+    </select>
 
-        <input id="date" type="date" required>
-        <textarea id="message" placeholder="Special Requests"></textarea>
+    <label for="size">Cake Size</label>
+    <select id="size" required>
+      <option value="">Select size</option>
+      <option>1 kg</option>
+      <option>2 kg</option>
+      <option>3 kg</option>
+      <option>4 kg or more</option>
+      <option>Need advice</option>
+    </select>
 
-        <button type="submit" class="btn">
-          Order via WhatsApp
-        </button>
-      </form>
-    </section>
-  </main>
+    <label for="date">Required Date</label>
+    <input id="date" type="date" required>
 
-  <footer>
-    <h2>Cake Aura ♡</h2>
-    <p>Sweet Moments, Beautiful Cakes.</p>
-    <p>© Cake Aura</p>
-  </footer>
+    <label for="message">Special Requests / Cake Design</label>
+    <textarea id="message" placeholder="Tell us about your dream cake..."></textarea>
 
-  <script src="script.js"></script>
+    <button type="submit" class="btn">Send Order via WhatsApp ♡</button>
+  </form>
+</section>
+
+<section class="contact">
+  <h2>Let's Connect ♡</h2>
+  <p>Have a question? We are happy to help!</p>
+  <p>WhatsApp: 0765582763</p>
+  <a class="btn" href="https://wa.me/94765582763">Chat With Us</a>
+</section>
+</main>
+
+<footer>
+  <h2>Cake Aura ♡</h2>
+  <p>Sweet Moments, Beautiful Cakes.</p>
+  <p>© <span id="year"></span> Cake Aura. All rights reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/94765582763" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('show');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('date').min =
+  new Date().toISOString().split('T')[0];
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('customer').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const cake = document.getElementById('cake').value;
+  const size = document.getElementById('size').value;
+  const date = document.getElementById('date').value;
+  const message = document.getElementById('message').value.trim();
+
+  const orderMessage =
+`Hello Cake Aura! ♡
+
+I would like to place a cake order.
+
+Name: ${name}
+Phone: ${phone}
+Cake: ${cake}
+Size: ${size}
+Required Date: ${date}
+Special Requests: ${message || 'None'}
+
+Please let me know the final price. Thank you!`;
+
+  const whatsappURL =
+    'https://wa.me/94765582763?text=' + encodeURIComponent(orderMessage);
+
+  window.open(whatsappURL, '_blank');
+});
+</script>
+
 </body>
 </html>
-
