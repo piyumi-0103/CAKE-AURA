@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Aura | Beautiful Cakes</title>
+  <meta name="description" content="Beautiful handmade cakes by Cake Aura.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="#home" class="logo">♡ Cake Aura</a>
+
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Our Cakes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order">Order Now</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p>BAKED WITH LOVE ♡</p>
+        <h1>Sweet Moments,<br>Beautiful Cakes.</h1>
+        <p>Making your special moments sweeter with Cake Aura.</p>
+        <a href="#menu" class="btn">Explore Cakes</a>
+      </div>
+      <img src="assets/images/cake-1.jpg" alt="Cake Aura cake">
+    </section>
+
+    <section id="about">
+      <h2>Welcome to Cake Aura</h2>
+      <p>Every cake is made with love and care.</p>
+    </section>
+
+    <section id="menu">
+      <h2>Our Sweet Collection</h2>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section id="gallery">
+      <h2>Our Gallery</h2>
+      <div class="gallery">
+        <img src="assets/images/cake-1.jpg" alt="Cake 1">
+        <img src="assets/images/cake-2.jpg" alt="Cake 2">
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2>Customer Reviews</h2>
+      <p>We would love to hear your feedback!</p>
+    </section>
+
+    <section id="order">
+      <h2>Order Your Dream Cake</h2>
+
+      <form id="orderForm">
+        <input id="customer" placeholder="Your Name" required>
+        <input id="phone" type="tel" placeholder="Phone Number" required>
+
+        <select id="cake" required>
+          <option value="">Choose a Cake</option>
+          <option>Chocolate Cake</option>
+          <option>Strawberry Cake</option>
+          <option>Birthday Cake</option>
+          <option>Wedding Cake</option>
+          <option>Custom Cake</option>
+        </select>
+
+        <select id="size" required>
+          <option value="">Choose Size</option>
+          <option>1 kg</option>
+          <option>2 kg</option>
+          <option>3 kg</option>
+        </select>
+
+        <input id="date" type="date" required>
+        <textarea id="message" placeholder="Special Requests"></textarea>
+
+        <button type="submit" class="btn">
+          Order via WhatsApp
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Cake Aura ♡</h2>
+    <p>Sweet Moments, Beautiful Cakes.</p>
+    <p>© Cake Aura</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
